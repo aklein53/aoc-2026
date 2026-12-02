@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AoC 2026</title>
+    <style>
+      body { margin: 0; padding: 16px; background: #0f0f23; color: #ccc; font: 14px ui-monospace, monospace; }
+      #bar { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+      select, button, input { font: inherit; }
+      #answer { color: #ffff66; }
+      #sketch canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="bar">
+      <select id="year"></select>
+      <select id="day"></select>
+      <select id="part"><option value="1">Part 1</option><option value="2">Part 2</option></select>
+      <label><input type="checkbox" id="sample" /> sample</label>
+      <button id="play">Pause</button>
+      <button id="step">Step</button>
+      <label>steps/frame <input type="number" id="speed" min="1" value="1" style="width: 5em" /></label>
+      <span id="status"></span>
+      <span id="answer"></span>
+    </div>
+    <div id="sketch"></div>
+    <script type="module" src="/src/viz/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "aoc-2026",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "solve": "tsx src/run.ts",
+    "new": "tsx scripts/new-day.ts",
+    "viz": "vite",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "p5": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

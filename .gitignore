@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+.idea/
+.env
+
+# Advent of Code asks that puzzle inputs (and puzzle text) not be shared publicly.
+src/days/*/*/input.txt
+src/days/*/*/sample.txt
+# day00 is a made-up example, so its inputs are fine to commit.
+!src/days/2026/day00/*.txt
