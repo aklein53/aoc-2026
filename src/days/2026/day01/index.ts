@@ -13,7 +13,6 @@ export default {
     {
       let rowAsNumber = Number(row);
       counts.set(rowAsNumber, (counts.get(rowAsNumber) ?? 0) + 1);
-      console.log(row);
       yield {id: row, count: counts.get(rowAsNumber)};
     }
     
@@ -29,7 +28,6 @@ export default {
     {
       let rowAsNumber = Number(row);
       counts.set(rowAsNumber, (counts.get(rowAsNumber) ?? 0) + 1);
-      console.log(row);
       yield {id: row, count: counts.get(rowAsNumber)};
     }
 
