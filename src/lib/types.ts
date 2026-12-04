@@ -15,6 +15,11 @@ export interface Visual<S = any> {
   draw(p: p5, state: S): void;
   /** How many generator steps to advance per frame. Defaults to 1. */
   stepsPerFrame?: number;
+  /**
+   * Milliseconds to hold on this state before advancing again while playing.
+   * Use this instead of sleeping in draw(): p5 doesn't await draw().
+   */
+  holdMs?(state: S): number;
 }
 
 export interface Day<S = any> {

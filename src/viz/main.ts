@@ -4,6 +4,9 @@
 import p5 from "p5";
 import { isGenerator, type Day } from "../lib/types.ts";
 
+/** Minimum time between generator advances while playing. */
+const STEP_INTERVAL_MS = 0;
+
 const days = import.meta.glob<Day>("../days/*/*/index.ts", { import: "default" });
 const inputs = import.meta.glob<string>("../days/*/*/*.txt", { query: "?raw", import: "default" });
 
@@ -73,6 +76,8 @@ async function start() {
   speedInput.value = String(vis.stepsPerFrame ?? 1);
   let frames = 0;
   let state: unknown;
+  // While playing, don't advance the generator before this time (p.millis()).
+  let holdUntil = 0;
 
   sketch = new p5((p: p5) => {
     p.setup = () => {
@@ -82,10 +87,13 @@ async function start() {
       vis.setup?.(p, input);
     };
 
+    // Must stay synchronous: p5 doesn't await draw(), so pauses are done by
+    // skipping generator advances until holdUntil instead of sleeping.
     p.draw = () => {
-      if (playing || stepOnce || state === undefined) {
+      if ((playing && p.millis() >= holdUntil) || stepOnce || state === undefined) {
         const n = stepOnce ? 1 : Math.max(1, Number(speedInput.value) || 1);
         stepOnce = false;
+        let hold = 0;
         for (let i = 0; i < n; i++) {
           const step = result.next();
           if (step.done) {
@@ -96,7 +104,11 @@ async function start() {
           }
           state = step.value;
           frames++;
+          // Stop the batch on a state that wants a hold, so it actually gets shown.
+          hold = vis.holdMs?.(state) ?? 0;
+          if (hold > 0) break;
         }
+        holdUntil = p.millis() + Math.max(STEP_INTERVAL_MS, hold);
         if (!answerEl.textContent) status.textContent = `Step ${frames}`;
       }
       if (state !== undefined) vis.draw(p, state);
